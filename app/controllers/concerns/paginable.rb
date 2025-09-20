@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# :nodoc:
 module Paginable
   protected
 
@@ -9,7 +12,7 @@ module Paginable
     (params[:per_page] || 20).to_i
   end
 
-  def get_links_serializer_options links_paths, colletion
+  def get_links_serializer_options(links_paths, colletion)
     {
       links: {
         first: send(links_paths, page: 1),

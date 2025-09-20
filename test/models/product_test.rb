@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: products
@@ -19,7 +21,7 @@
 #
 #  fk_rails_...  (user_id => users.id)
 #
-require "test_helper"
+require 'test_helper'
 
 class ProductTest < ActiveSupport::TestCase
   test 'should have a positive price' do
@@ -46,9 +48,11 @@ class ProductTest < ActiveSupport::TestCase
   end
 
   test 'should sort product by most recent' do
+    # rubocop:disable Rails/SkipsModelValidations
     products(:two).touch
+    # rubocop:enable Rails/SkipsModelValidations
 
-    assert_equal [products(:another_tv), products(:one), products(:two)], Product.recent.to_a
+    assert_equal [products(:two), products(:one), products(:another_tv)], Product.recent.to_a
   end
 
   test 'search should not find "videogame" and "100" as min price' do

@@ -1,47 +1,54 @@
-class Api::V1::OrdersController < ApplicationController
-  before_action :check_login, only: %i[index show create]
+# frozen_string_literal: true
 
-  include Paginable
+module Api
+  module V1
+    # Controller for managing Orders in API V1.
+    class OrdersController < ApplicationController
+      before_action :check_login, only: %i[index show create]
 
-  # GET /orders
-  def index
-    @orders = current_user.orders
-                          .page(current_page)
-                          .per(per_page)
+      include Paginable
 
-    options = get_links_serializer_options('api_v1_orders_path', @orders)
+      # GET /orders
+      def index
+        @orders = current_user.orders
+                              .page(current_page)
+                              .per(per_page)
 
-    render json: OrderSerializer.new(@orders, options).serializable_hash
-  end
+        options = get_links_serializer_options('api_v1_orders_path', @orders)
 
-  # GET /orders/:id
-  def show
-    order = current_user.orders.find(params[:id])
+        render json: OrderSerializer.new(@orders, options).serializable_hash
+      end
 
-    if order
-      options = { include: [:products] }
-      render json: OrderSerializer.new(order, options).serializable_hash
-    else
-      head 404
+      # GET /orders/:id
+      def show
+        order = current_user.orders.find(params[:id])
+
+        if order
+          options = { include: [:products] }
+          render json: OrderSerializer.new(order, options).serializable_hash
+        else
+          head :not_found
+        end
+      end
+
+      # POST /orders
+      def create
+        order = Order.create! user: current_user
+        order.build_placements_with_product_ids_and_quantities(order_params[:product_ids_and_quantities])
+
+        if order.save
+          OrderMailer.send_confirmation(order).deliver
+          render json: order, status: :created
+        else
+          render json: { errors: order.errors }, status: :unprocessable_entity
+        end
+      end
+
+      private
+
+      def order_params
+        params.require(:order).permit(product_ids_and_quantities: %i[product_id quantity])
+      end
     end
-  end
-
-  # POST /orders
-  def create
-    order = Order.create! user: current_user
-    order.build_placements_with_product_ids_and_quantities(order_params[:product_ids_and_quantities])
-
-    if order.save
-      OrderMailer.send_confirmation(order).deliver
-      render json: order, status: :created
-    else
-      render json: { errors: order.errors }, status: :unprocessable_entity
-    end
-  end
-
-  private
-
-  def order_params
-    params.require(:order).permit(product_ids_and_quantities: [:product_id, :quantity])
   end
 end

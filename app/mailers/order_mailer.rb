@@ -1,5 +1,7 @@
-class OrderMailer < ApplicationMailer
+# frozen_string_literal: true
 
+# :nodoc:
+class OrderMailer < ApplicationMailer
   # Subject can be set in your I18n file at config/locales/en.yml
   # with the following lookup:
   #
@@ -9,6 +11,6 @@ class OrderMailer < ApplicationMailer
   def send_confirmation(order)
     @order = order
     @user = @order.user
-    mail to: @user.email, subject: 'Order Confirmation'
+    mail to: @user.email
   end
 end

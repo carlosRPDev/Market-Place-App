@@ -30,4 +30,6 @@
 # available at https://guides.rubyonrails.org/i18n.html.
 
 en:
-  hello: "Hello world"
+  order_mailer:
+    send_confirmation:
+      subject: "Order Confirmation"

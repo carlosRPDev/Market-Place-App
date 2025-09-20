@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: placements
@@ -22,10 +24,11 @@
 class Placement < ApplicationRecord
   after_create :decrement_product_quantity!
 
-  belongs_to :order
-  belongs_to :product, inverse_of: :placements
+  belongs_to :order, inverse_of: :placements
+  belongs_to :product
 
   def decrement_product_quantity!
-    product.decrement!(:quantity, quantity)
+    new_quantity = product.quantity - quantity
+    product.update!(quantity: new_quantity)
   end
 end

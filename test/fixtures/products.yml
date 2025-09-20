@@ -24,19 +24,19 @@ one:
   title: TV Plosmo Philopps
   price: 9999.99
   published: false
-  quantity: 5
+  quantity: 10
   user: one
 
 two:
   title: Azos Zeenbok
   price: 499.99
   published: false
-  quantity: 5
+  quantity: 10
   user: two
 
 another_tv:
   title: Cheap TV
   price: 99.99
   published: false
-  quantity: 5
+  quantity: 10
   user: two

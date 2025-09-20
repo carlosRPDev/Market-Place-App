@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: products
@@ -20,7 +22,7 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Product < ApplicationRecord
-  validates :title, :user_id, presence: true
+  validates :title, presence: true
   validates :price, numericality: { greater_than_or_equal_to: 0 }, presence: true
 
   belongs_to :user
@@ -32,16 +34,16 @@ class Product < ApplicationRecord
   }
 
   scope :above_or_equal_to_price, lambda { |price|
-    where('price >= ?', price)
+    where(price: price..)
   }
 
   scope :below_or_equal_to_price, lambda { |price|
-    where('price <= ?', price)
+    where(price: ..price)
   }
 
-  scope :recent, lambda { order(:updated_at) }
+  scope :recent, -> { order(updated_at: :desc) }
 
-  def self.search(params = {})
+  def self.search(params = {}) # rubocop:disable Metrics/AbcSize
     products = params[:product_ids].present? ? Product.where(id: params[:product_ids]) : Product.all
 
     products = products.filter_by_title(params[:keyword]) if params[:keyword]
@@ -51,5 +53,4 @@ class Product < ApplicationRecord
 
     products
   end
-
 end

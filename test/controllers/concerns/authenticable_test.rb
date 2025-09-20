@@ -1,4 +1,6 @@
-require "test_helper"
+# frozen_string_literal: true
+
+require 'test_helper'
 
 class AuthenticableTest < ActionDispatch::IntegrationTest
   setup do
@@ -20,6 +22,7 @@ end
 
 class MockController
   include Authenticable
+
   attr_accessor :request
 
   def initialize

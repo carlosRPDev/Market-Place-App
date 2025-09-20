@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: orders
@@ -26,11 +28,13 @@ class Order < ApplicationRecord
   validates :total, presence: true
 
   belongs_to :user
-  has_many :placements, dependent: :destroy
+  has_many :placements, dependent: :destroy, inverse_of: :order, autosave: true
   has_many :products, through: :placements
 
+  accepts_nested_attributes_for :placements
+
   def set_total!
-    self.total = self.placements.map { |placement| placement.product.price * placement.quantity }.sum
+    self.total = placements.sum { |placement| placement.product.price * placement.quantity }
   end
 
   def build_placements_with_product_ids_and_quantities(product_ids_and_quantities)

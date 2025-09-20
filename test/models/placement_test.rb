@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: placements
@@ -19,7 +21,7 @@
 #  fk_rails_...  (order_id => orders.id)
 #  fk_rails_...  (product_id => products.id)
 #
-require "test_helper"
+require 'test_helper'
 
 class PlacementTest < ActiveSupport::TestCase
   setup do
@@ -27,9 +29,7 @@ class PlacementTest < ActiveSupport::TestCase
   end
 
   test 'decreases the product quantity by the placement quantity' do
-    product = @placement.product
-
-    assert_difference('product.quantity', -@placement.quantity) do
+    assert_difference('@placement.product.reload.quantity', -@placement.quantity) do
       @placement.decrement_product_quantity!
     end
   end

@@ -1,9 +1,12 @@
+# frozen_string_literal: true
+
+# :nodoc:
 class CreateProducts < ActiveRecord::Migration[7.0]
   def change
     create_table :products do |t|
       t.string :title
       t.decimal :price
-      t.boolean :published
+      t.boolean :published, default: false, null: false
       t.belongs_to :user, null: false, foreign_key: true
 
       t.timestamps

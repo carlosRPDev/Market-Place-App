@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: orders
@@ -16,7 +18,7 @@
 #
 #  fk_rails_...  (user_id => users.id)
 #
-require "test_helper"
+require 'test_helper'
 
 class OrderTest < ActiveSupport::TestCase
   setup do
@@ -44,7 +46,7 @@ class OrderTest < ActiveSupport::TestCase
     ]
 
     assert_difference('Placement.count', 2) do
-      @order.save
+      @order.save!
     end
   end
 
@@ -52,6 +54,7 @@ class OrderTest < ActiveSupport::TestCase
     @order.placements << Placement.new(product: @product_two, quantity: (1 + @product_two.quantity))
 
     assert_not @order.valid?
-    assert_includes @order.errors.full_messages, "#{@product_two.title} is out of stock, just #{@product_two.quantity} left"
+    assert_includes @order.errors.full_messages,
+                    "#{@product_two.title} is out of stock, just #{@product_two.quantity} left"
   end
 end
